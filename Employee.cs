@@ -2,7 +2,7 @@
 // Date: November 15, 2026
 // Purpose: Base class containing information shared by all employees.
 
-public class Employee
+public class Employee : IEmployeePay
 {
     public int Id { get; set; }
     public string Name { get; set; }
@@ -23,4 +23,13 @@ public class Employee
         EmploymentType = "Employee";
         PayDisplay = "N/A";
     }
+
+        // INTERFACE IMPLEMENTATION:
+    // Provides a common method for retrieving employee pay information.
+    // Derived classes can override this method to demonstrate polymorphism.
+    public virtual string GetPayDetails()
+    {
+        return PayDisplay;
+    }
 }
+
