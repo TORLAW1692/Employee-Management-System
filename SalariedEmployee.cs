@@ -20,4 +20,11 @@ public class SalariedEmployee : Employee
         EmploymentType = "Salaried";
         PayDisplay = $"{AnnualSalary:C0}/yr";
     }
+
+        // POLYMORPHISM:
+    // Overrides the base class method to display annual compensation.
+    public override string GetPayDetails()
+    {
+        return $"{AnnualSalary:C0}/yr";
+    }
 }

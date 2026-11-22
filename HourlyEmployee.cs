@@ -20,4 +20,11 @@ public class HourlyEmployee : Employee
         EmploymentType = "Hourly";
         PayDisplay = $"{HourlyRate:C2}/hr";
     }
+
+    // POLYMORPHISM:
+    // Overrides the base class method to display hourly compensation.
+    public override string GetPayDetails()
+    {
+        return $"{HourlyRate:C2}/hr";
+    }
 }
