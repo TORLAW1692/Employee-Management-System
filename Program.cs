@@ -9,7 +9,7 @@ while (running)
     Console.WriteLine("\n========================================");
     Console.WriteLine("       EMPLOYEE MANAGEMENT SYSTEM");
     Console.WriteLine("========================================");
-    Console.WriteLine("Week 1 | Inheritance, Composition, and User Interactions | Tory Lawson");
+    Console.WriteLine("Week 2 | Software Design, Interfaces, and Polymorphism | Tory Lawson");
     Console.WriteLine("\nWelcome! Select an option and press Enter.");
 
     Console.WriteLine("\nMAIN MENU");
@@ -41,11 +41,12 @@ case "1":
 
     foreach (Employee employee in employees)
     {
-        // Access Department information through composition.
+        // POLYMORPHISM:
+        // Calls the appropriate GetPayDetails() method based on the employee type.
         Console.WriteLine(
             $"{employee.Id,-6} {employee.Name,-20} " +
             $"{employee.Department.Name,-18} {employee.EmploymentType,-10} " +
-            $"{employee.PayDisplay,-15}"
+            $"{employee.GetPayDetails(),-15}"
         );
     }
 
