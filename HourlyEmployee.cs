@@ -27,4 +27,17 @@ public class HourlyEmployee : Employee
     {
         return $"{HourlyRate:C2}/hr";
     }
+    // CONSTRUCTOR OVERLOADING:
+    // Accepts an existing Department object.
+    public HourlyEmployee(
+        int id,
+        string name,
+        Department department,
+        decimal hourlyRate)
+        : base(id, name, department)
+    {
+        HourlyRate = hourlyRate;
+        EmploymentType = "Hourly";
+        PayDisplay = $"{HourlyRate:C2}/hr";
+    }
 }

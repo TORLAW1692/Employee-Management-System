@@ -1,13 +1,18 @@
 // Developer: Tory Lawson
-// Date: November 15, 2026
-// Purpose: Base class containing information shared by all employees.
+// Date: November 29, 2026
+// Purpose: Defines the abstract employee base class containing
+// shared employee information and requiring derived classes
+// to implement their own pay-display behavior.
 
-public class Employee : IEmployeePay
+public abstract class Employee : IEmployeePay
 {
-    public int Id { get; set; }
-    public string Name { get; set; }
-    public Department Department { get; set; }
-
+    // ACCESS SPECIFIERS:
+    // Public getters allow employee information to be displayed.
+    // Private setters prevent outside code from changing identity
+    // and department assignments after construction.
+    public int Id { get; private set; }
+    public string Name { get; private set; }
+    public Department Department { get; private set; }
     public string EmploymentType { get; protected set; }
     public string PayDisplay { get; protected set; }
 
@@ -24,12 +29,17 @@ public class Employee : IEmployeePay
         PayDisplay = "N/A";
     }
 
-        // INTERFACE IMPLEMENTATION:
-    // Provides a common method for retrieving employee pay information.
-    // Derived classes can override this method to demonstrate polymorphism.
-    public virtual string GetPayDetails()
+    // ABSTRACTION:
+    // Implements the IEmployeePay contract by requiring derived classes
+    // to provide their own pay-display behavior.
+    public abstract string GetPayDetails();
+
+    // CONSTRUCTOR OVERLOADING:
+    // Allows an existing Department object to be supplied.
+    protected Employee(int id, string name, Department department)
+        : this(id, name, department.Name)
     {
-        return PayDisplay;
+        Department = department;
     }
 }
 

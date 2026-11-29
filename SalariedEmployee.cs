@@ -20,8 +20,22 @@ public class SalariedEmployee : Employee
         EmploymentType = "Salaried";
         PayDisplay = $"{AnnualSalary:C0}/yr";
     }
+    
+    // CONSTRUCTOR OVERLOADING:
+    // Accepts an existing Department object.
+    public SalariedEmployee(
+        int id,
+        string name,
+        Department department,
+        decimal annualSalary)
+        : base(id, name, department)
+    {
+        AnnualSalary = annualSalary;
+        EmploymentType = "Salaried";
+        PayDisplay = $"{AnnualSalary:C0}/yr";
+    }
 
-        // POLYMORPHISM:
+    // POLYMORPHISM:
     // Overrides the base class method to display annual compensation.
     public override string GetPayDetails()
     {
