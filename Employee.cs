@@ -16,7 +16,7 @@ public abstract class Employee : IEmployeePay
     public string EmploymentType { get; protected set; }
     public string PayDisplay { get; protected set; }
 
-    public Employee(int id, string name, string departmentName)
+    protected Employee(int id, string name, string departmentName)
     {
         Id = id;
         Name = name;

@@ -61,6 +61,12 @@ while (running)
             }
 
             Console.WriteLine("--------------------------------------------------------------------------");
+
+            // USER INTERACTION:
+            // Keep the employee directory visible until the user is ready.
+            Console.WriteLine("\nPress any key to return to the main menu...");
+            Console.ReadKey(intercept: true);
+
             break;
 
         case "2":
