@@ -2,6 +2,9 @@
 // Date: November 15, 2026
 // Purpose: Provides the main menu and displays employee information.
 
+// DATABASE: Create the SQLite database and Employees table if needed.
+EmployeeDatabase.Initialize();
+
 bool running = true;
 
 while (running)
@@ -9,9 +12,11 @@ while (running)
     Console.WriteLine("\n========================================");
     Console.WriteLine("       EMPLOYEE MANAGEMENT SYSTEM");
     Console.WriteLine("========================================");
-    Console.WriteLine("Week 3 | Abstraction, Constructors, and Access Specifiers | Tory Lawson");
+    Console.WriteLine("Week 4 | Database Interactions | Tory Lawson");
     Console.WriteLine("\nWelcome to the Employee Management System!");
-    Console.WriteLine("Use the menu below to view employee records and explore employee types.");
+    Console.WriteLine("This application manages employee records using C# and SQLite.");
+    Console.WriteLine("Use the menu to create, view, update, or delete employees.");
+    Console.WriteLine("Employee records are saved in the database between sessions.");
     Console.WriteLine("Enter a menu number and press Enter to continue.");
 
     Console.WriteLine("\nMAIN MENU");
@@ -29,52 +34,214 @@ while (running)
     switch (choice)
     {
         case "1":
-            // Create realistic employee records using derived classes (inheritance).
-            // CONSTRUCTORS:
-            // Create department objects once and pass them to employees.
-            // Demonstrates constructor overloading and shared object references.
-            Department maintenance = new Department("Maintenance");
-            Department humanResources = new Department("Human Resources");
-
-            List<Employee> employees = new List<Employee>
             {
-                new HourlyEmployee(1001, "Marcus Johnson", maintenance, 18.50m),
-                new SalariedEmployee(1002, "Sarah Mitchell", humanResources, 58000m),
-                new HourlyEmployee(1003, "James Carter", maintenance, 21.75m),
-                new SalariedEmployee(1004, "Emily Davis", humanResources, 62500m)
-            };
+                // READ: Retrieve employees from the SQLite database.
+                List<Employee> employees = EmployeeDatabase.GetAllEmployees();
 
-            Console.WriteLine("\nEMPLOYEE DIRECTORY");
-            Console.WriteLine("--------------------------------------------------------------------------");
-            Console.WriteLine($"{"ID",-6} {"Name",-20} {"Department",-18} {"Type",-10} {"Pay",-15}");
-            Console.WriteLine("--------------------------------------------------------------------------");
+                Console.WriteLine("\nEMPLOYEE DIRECTORY");
+                Console.WriteLine("--------------------------------------------------------------------------");
 
-            foreach (Employee employee in employees)
-            {
-                // POLYMORPHISM:
-                // Calls the appropriate GetPayDetails() method based on the employee type.
                 Console.WriteLine(
-                    $"{employee.Id,-6} {employee.Name,-20} " +
-                    $"{employee.Department.Name,-18} {employee.EmploymentType,-10} " +
-                    $"{employee.GetPayDetails(),-15}"
+                    $"{"ID",-6} {"Name",-20} {"Department",-24} {"Type",-10} {"Pay",-15}"
                 );
+
+                Console.WriteLine("--------------------------------------------------------------------------");
+
+                if (employees.Count == 0)
+                {
+                    Console.WriteLine("No employee records found in the database.");
+                }
+                else
+                {
+                    foreach (Employee employee in employees)
+                    {
+                        // POLYMORPHISM:
+                        // Each employee type displays its own pay information.
+                        Console.WriteLine(
+                            $"{employee.Id,-6} {employee.Name,-20} " +
+                            $"{employee.Department.Name,-24} " +
+                            $"{employee.EmploymentType,-10} " +
+                            $"{employee.GetPayDetails(),-15}"
+                        );
+                    }
+                }
+
+                Console.WriteLine("--------------------------------------------------------------------------");
+
+                Console.WriteLine("\nPress any key to return to the main menu...");
+                Console.ReadKey(intercept: true);
+
+                break;
             }
 
-            Console.WriteLine("--------------------------------------------------------------------------");
-
-            // USER INTERACTION:
-            // Keep the employee directory visible until the user is ready.
-            Console.WriteLine("\nPress any key to return to the main menu...");
-            Console.ReadKey(intercept: true);
-
-            break;
-
         case "2":
-        case "3":
-        case "4":
-        case "5":
             Console.WriteLine("\nThis feature is under development.");
             break;
+
+        case "3":
+            {
+                Console.WriteLine("\nADD NEW EMPLOYEE");
+                Console.WriteLine("----------------------------");
+
+                Console.Write("Employee Name: ");
+                string name = Console.ReadLine()?.Trim() ?? "";
+
+                Console.Write("Department: ");
+                string department = Console.ReadLine()?.Trim() ?? "";
+
+                Console.Write("Employment Type (Hourly/Salaried): ");
+                string employmentType = Console.ReadLine()?.Trim() ?? "";
+
+                Console.Write("Hourly Rate or Annual Salary: ");
+                string payInput = Console.ReadLine()?.Trim() ?? "";
+
+                // Validate user input before inserting a database record.
+                if (string.IsNullOrWhiteSpace(name) ||
+                    string.IsNullOrWhiteSpace(department))
+                {
+                    Console.WriteLine("Name and department are required.");
+                    break;
+                }
+
+                if (!employmentType.Equals("Hourly", StringComparison.OrdinalIgnoreCase) &&
+                    !employmentType.Equals("Salaried", StringComparison.OrdinalIgnoreCase))
+                {
+                    Console.WriteLine("Employment type must be Hourly or Salaried.");
+                    break;
+                }
+
+                if (!decimal.TryParse(payInput, out decimal payAmount) || payAmount <= 0)
+                {
+                    Console.WriteLine("Please enter a valid positive pay amount.");
+                    break;
+                }
+
+                // Keep employee types consistent in SQLite.
+                employmentType = employmentType.Equals("Hourly", StringComparison.OrdinalIgnoreCase)
+                    ? "Hourly"
+                    : "Salaried";
+
+                // CREATE: Store the employee permanently in SQLite.
+                EmployeeDatabase.CreateEmployee(
+                    name,
+                    department,
+                    employmentType,
+                    payAmount
+                );
+
+                Console.WriteLine("\nEmployee successfully saved to SQLite!");
+                break;
+            }
+
+        case "4":
+            {
+                Console.WriteLine("\nUPDATE EMPLOYEE");
+                Console.WriteLine("----------------------------");
+
+                Console.Write("Enter Employee ID: ");
+                string idInput = Console.ReadLine()?.Trim() ?? "";
+
+                if (!int.TryParse(idInput, out int employeeId) || employeeId <= 0)
+                {
+                    Console.WriteLine("Invalid employee ID.");
+                    break;
+                }
+
+                Console.Write("Updated Employee Name: ");
+                string name = Console.ReadLine()?.Trim() ?? "";
+
+                Console.Write("Updated Department: ");
+                string department = Console.ReadLine()?.Trim() ?? "";
+
+                Console.Write("Employment Type (Hourly/Salaried): ");
+                string employmentType = Console.ReadLine()?.Trim() ?? "";
+
+                Console.Write("Updated Hourly Rate or Annual Salary: ");
+                string payInput = Console.ReadLine()?.Trim() ?? "";
+
+                // Validate the updated information.
+                if (string.IsNullOrWhiteSpace(name) ||
+                    string.IsNullOrWhiteSpace(department))
+                {
+                    Console.WriteLine("Name and department are required.");
+                    break;
+                }
+
+                if (!employmentType.Equals("Hourly", StringComparison.OrdinalIgnoreCase) &&
+                    !employmentType.Equals("Salaried", StringComparison.OrdinalIgnoreCase))
+                {
+                    Console.WriteLine("Employment type must be Hourly or Salaried.");
+                    break;
+                }
+
+                if (!decimal.TryParse(payInput, out decimal payAmount) || payAmount <= 0)
+                {
+                    Console.WriteLine("Please enter a valid positive pay amount.");
+                    break;
+                }
+
+                employmentType = employmentType.Equals("Hourly", StringComparison.OrdinalIgnoreCase)
+                    ? "Hourly"
+                    : "Salaried";
+
+                // UPDATE: Modify the existing SQLite record.
+                bool updated = EmployeeDatabase.UpdateEmployee(
+                    employeeId,
+                    name,
+                    department,
+                    employmentType,
+                    payAmount
+                );
+
+                if (updated)
+                {
+                    Console.WriteLine("\nEmployee updated successfully!");
+                }
+                else
+                {
+                    Console.WriteLine("\nEmployee not found. No changes were made.");
+                }
+
+                break;
+            }
+
+        case "5":
+            {
+                Console.WriteLine("\nREMOVE EMPLOYEE");
+                Console.WriteLine("----------------------------");
+
+                Console.Write("Enter Employee ID to remove: ");
+                string idInput = Console.ReadLine()?.Trim() ?? "";
+
+                if (!int.TryParse(idInput, out int employeeId) || employeeId <= 0)
+                {
+                    Console.WriteLine("Invalid employee ID.");
+                    break;
+                }
+
+                Console.Write($"Are you sure you want to delete employee #{employeeId}? (Y/N): ");
+                string confirmation = Console.ReadLine()?.Trim() ?? "";
+
+                if (!confirmation.Equals("Y", StringComparison.OrdinalIgnoreCase))
+                {
+                    Console.WriteLine("Deletion cancelled.");
+                    break;
+                }
+
+                // DELETE: Remove the selected employee from SQLite.
+                bool deleted = EmployeeDatabase.DeleteEmployee(employeeId);
+
+                if (deleted)
+                {
+                    Console.WriteLine("\nEmployee successfully deleted from SQLite!");
+                }
+                else
+                {
+                    Console.WriteLine("\nEmployee not found. No changes were made.");
+                }
+
+                break;
+            }
 
         default:
             Console.WriteLine("\nInvalid selection. Please try again.");
