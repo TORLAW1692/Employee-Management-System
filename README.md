@@ -26,7 +26,7 @@ The application provides the following capabilities:
 
 The console interface includes input validation and feedback for database operations.
 
-The additional View Employees by Type menu option remains under development.
+**View Employees by Type** filters the saved employee directory by Hourly or Salaried.
 
 ## Object-Oriented Programming Concepts
 
