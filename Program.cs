@@ -34,49 +34,41 @@ while (running)
     switch (choice)
     {
         case "1":
-            {
-                // READ: Retrieve employees from the SQLite database.
-                List<Employee> employees = EmployeeDatabase.GetAllEmployees();
-
-                Console.WriteLine("\nEMPLOYEE DIRECTORY");
-                Console.WriteLine("--------------------------------------------------------------------------");
-
-                Console.WriteLine(
-                    $"{"ID",-6} {"Name",-20} {"Department",-24} {"Type",-10} {"Pay",-15}"
-                );
-
-                Console.WriteLine("--------------------------------------------------------------------------");
-
-                if (employees.Count == 0)
-                {
-                    Console.WriteLine("No employee records found in the database.");
-                }
-                else
-                {
-                    foreach (Employee employee in employees)
-                    {
-                        // POLYMORPHISM:
-                        // Each employee type displays its own pay information.
-                        Console.WriteLine(
-                            $"{employee.Id,-6} {employee.Name,-20} " +
-                            $"{employee.Department.Name,-24} " +
-                            $"{employee.EmploymentType,-10} " +
-                            $"{employee.GetPayDetails(),-15}"
-                        );
-                    }
-                }
-
-                Console.WriteLine("--------------------------------------------------------------------------");
-
-                Console.WriteLine("\nPress any key to return to the main menu...");
-                Console.ReadKey(intercept: true);
-
-                break;
-            }
+            ShowEmployeeDirectory(
+                EmployeeDatabase.GetAllEmployees(),
+                "EMPLOYEE DIRECTORY",
+                "No employee records found in the database.");
+            break;
 
         case "2":
-            Console.WriteLine("\nThis feature is under development.");
-            break;
+            {
+                Console.WriteLine("\nVIEW EMPLOYEES BY TYPE");
+                Console.Write("Employment type (Hourly/Salaried): ");
+                string? selection = Console.ReadLine()?.Trim();
+
+                string? employmentType = selection?.ToUpperInvariant() switch
+                {
+                    "HOURLY" => "Hourly",
+                    "SALARIED" => "Salaried",
+                    _ => null
+                };
+
+                if (employmentType is null)
+                {
+                    Console.WriteLine("Employment type must be Hourly or Salaried.");
+                    break;
+                }
+
+                List<Employee> employees = EmployeeDatabase.GetAllEmployees()
+                    .Where(employee => employee.EmploymentType == employmentType)
+                    .ToList();
+
+                ShowEmployeeDirectory(
+                    employees,
+                    $"{employmentType.ToUpperInvariant()} EMPLOYEES",
+                    $"No {employmentType.ToLowerInvariant()} employee records found.");
+                break;
+            }
 
         case "3":
             {
@@ -251,4 +243,43 @@ while (running)
             running = false;
             break;
     }
+}
+
+static void ShowEmployeeDirectory(
+    List<Employee> employees,
+    string heading,
+    string emptyMessage)
+{
+    Console.WriteLine($"\n{heading}");
+    Console.WriteLine("--------------------------------------------------------------------------");
+
+    Console.WriteLine(
+        $"{"ID",-6} {"Name",-20} {"Department",-24} {"Type",-10} {"Pay",-15}"
+    );
+
+    Console.WriteLine("--------------------------------------------------------------------------");
+
+    if (employees.Count == 0)
+    {
+        Console.WriteLine(emptyMessage);
+    }
+    else
+    {
+        foreach (Employee employee in employees)
+        {
+            // POLYMORPHISM:
+            // Each employee type displays its own pay information.
+            Console.WriteLine(
+                $"{employee.Id,-6} {employee.Name,-20} " +
+                $"{employee.Department.Name,-24} " +
+                $"{employee.EmploymentType,-10} " +
+                $"{employee.GetPayDetails(),-15}"
+            );
+        }
+    }
+
+    Console.WriteLine("--------------------------------------------------------------------------");
+
+    Console.WriteLine("\nPress any key to return to the main menu...");
+    Console.ReadKey(intercept: true);
 }
