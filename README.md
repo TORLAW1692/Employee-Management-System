@@ -1,9 +1,9 @@
 # Employee Management System
 
 **Course:** SDC320L — Advanced Object-Oriented Programming Using C#  
-**Assignment:** Week 4 Project — Database Interactions  
+**Assignment:** Final Project — Application Delivery  
 **Developer:** Tory Lawson  
-**Updated:** December 6, 2026  
+**Updated:** December 13, 2026  
 **Platform:** C# / .NET 10 / SQLite
 
 ## Project Overview
@@ -12,7 +12,7 @@ The Employee Management System is a C# console application that manages employee
 
 The project builds upon previous coursework involving inheritance, abstraction, interfaces, polymorphism, constructors, and access specifiers.
 
-Week 4 introduces persistent database storage and full CRUD functionality.
+The console menu supports full CRUD against SQLite and filters saved records by employment type.
 
 ## Application Features
 
@@ -85,7 +85,7 @@ dotnet run
 
 The application initializes the SQLite database and displays the main menu.
 
-Users can create, view, update, and remove employee records.
+Users can create, view, filter, update, and remove employee records.
 
 ## Testing and Evidence
 
@@ -108,3 +108,13 @@ This project has evolved throughout the course:
 - **Week 4:** SQLite database integration and CRUD functionality.
 
 The application demonstrates how object-oriented programming principles can be combined with persistent relational database storage.
+
+## Final Project Documents
+
+- [User Interaction Document](User_Interaction_Document.docx)
+- [Software Design Document](Software_Design_Document.docx)
+- [SQLite workflow screenshots](Week4_Database_Interactions.docx)
+
+## Project Summary
+
+I built a C# console application that manages employee records in SQLite. I designed a six-option menu, modeled hourly and salaried employees using a shared abstract class, and used an interface to display pay consistently. I implemented persistent CRUD with parameterized SQL and added a filter that reads saved employees by type. The project gave me practice connecting object-oriented design to database operations, verifying behavior through the console, and documenting a project through Git and GitHub.
